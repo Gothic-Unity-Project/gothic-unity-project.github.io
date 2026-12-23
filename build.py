@@ -2,7 +2,7 @@
 """Builds the website into _site/: one page per language. Needs only Python 3.
 
     python3 build.py            build
-    python3 build.py --serve    build and show it on http://localhost:8000
+    python3 build.py --serve    build, show it on http://localhost:8000 and reload on changes
 """
 import base64
 import hashlib
@@ -10,8 +10,12 @@ import html
 import json
 import re
 import shutil
+import subprocess
 import sys
+import threading
+import time
 from html.parser import HTMLParser
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -215,10 +219,75 @@ def build():
     print(f"Built {len(LANGS)} pages in {OUT}")
 
 
+def stamps():
+    """When was which source file last changed?"""
+    found = {}
+    for file in [ROOT / "build.py", *(ROOT / "src").rglob("*"), *(ROOT / "static").rglob("*")]:
+        try:
+            found[file] = file.stat().st_mtime_ns
+        except FileNotFoundError:
+            pass  # editors create and delete temporary files while saving
+    return found
+
+
+def serve(seen, port=8000):
+    """Shows the website. After a change it builds again and open pages reload themselves."""
+    version = str(time.time_ns())
+
+    class Handler(SimpleHTTPRequestHandler):
+        def __init__(self, *args):
+            super().__init__(*args, directory=OUT)
+
+        def do_GET(self):
+            url = self.path.partition("?")[0]
+            page = Path(self.translate_path(url)) / "index.html"
+            if url == "/__version":
+                self.reply(version.encode(), "text/plain")
+            elif url.endswith("/") and page.is_file():
+                # Only added here, the published pages in _site/ never contain it.
+                script = """<script>
+setInterval(async () => {
+  try {
+    const now = await (await fetch('/__version')).text();
+    if (now !== '%s') location.reload();
+  } catch { /* the server is stopped, reload once it is back */ }
+}, 500);
+</script>
+""" % version
+                self.reply(page.read_bytes() + script.encode(), "text/html; charset=utf-8")
+            else:
+                super().do_GET()
+
+        def reply(self, body, kind):
+            self.send_response(200)
+            self.send_header("Content-Type", kind)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_request(self, *args):
+            if self.path != "/__version":
+                super().log_request(*args)
+
+    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    print(f"http://localhost:{port} (reloads on changes, Ctrl+C stops)")
+    try:
+        while True:
+            time.sleep(0.3)
+            now = stamps()
+            if now != seen:
+                seen = now
+                # A new process also picks up changes in build.py and config.json, and a mistake does not stop the server.
+                if subprocess.run([sys.executable, ROOT / "build.py"]).returncode == 0:
+                    version = str(time.time_ns())
+    except KeyboardInterrupt:
+        pass
+
+
 if __name__ == "__main__":
+    before = stamps()
     build()
     if "--serve" in sys.argv:
-        from functools import partial
-        from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-        print("http://localhost:8000 (Ctrl+C stops)")
-        ThreadingHTTPServer(("127.0.0.1", 8000), partial(SimpleHTTPRequestHandler, directory=OUT)).serve_forever()
+        serve(before)

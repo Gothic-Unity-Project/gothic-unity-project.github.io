@@ -24,7 +24,7 @@ You only need Python 3.12 or newer:
 
     python3 build.py --serve
 
-Then open http://localhost:8000.
+Then open http://localhost:8000. When you save a change, the page rebuilds and reloads by itself.
 
 ## Licences
 
