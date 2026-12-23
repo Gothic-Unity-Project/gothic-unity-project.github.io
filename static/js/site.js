@@ -55,7 +55,26 @@ function clips() {
     if (v.paused) v.play().catch(() => {});
   }
 }
-const queue = () => { wait ||= setTimeout(() => { wait = 0; clips(); }, 120); };
+
+// Menu: mark the section that is being read. Parts without a menu entry count to the one above them.
+// The address stays as it is: it only changes when somebody follows a link.
+const places = [...menu.querySelectorAll(':scope > a[href^="#"]')]
+  .map((link) => ({ link, part: document.querySelector(link.hash) }));
+function mark() {
+  const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const line = end ? Infinity : Math.min(innerHeight * .4, 360);
+  let now = null;
+  let nearest = -Infinity;
+  for (const { link, part } of places) {
+    const top = part.getBoundingClientRect().top;
+    if (top <= line && top > nearest) { now = link; nearest = top; }
+  }
+  for (const { link } of places) {
+    if (link === now) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+const queue = () => { wait ||= setTimeout(() => { wait = 0; clips(); mark(); }, 120); };
 for (const b of hushButtons) {
   b.addEventListener('click', () => {
     still = !still;
