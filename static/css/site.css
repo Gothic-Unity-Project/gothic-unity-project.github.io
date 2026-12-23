@@ -148,6 +148,9 @@ details>p{padding-left:30px}
 }
 .skin h1,.skin h2,.skin h3,.skin h4,.title{font-family:MedievalSharp,Underdog,Georgia,serif;font-weight:400}
 [hidden]{display:none!important}
+.setup{list-style:none;counter-reset:s;max-width:700px;margin:52px auto 0;padding:0;display:grid;gap:22px}
+.setup li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline}
+.setup li::before{content:counter(s) ".";font:34px/1 MedievalSharp,Georgia,serif;color:var(--accent)}
 .page h3{margin:0;font-size:34px;line-height:1.15;color:var(--accent)}
 .page .date{margin:6px 0 24px;color:#bdb9b0}
 .groups{columns:2 300px;column-gap:44px}
