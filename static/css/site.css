@@ -36,7 +36,7 @@ summary{cursor:pointer}
 @media (max-width:1100px){.engine{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:680px){.flow{grid-template-columns:minmax(0,1fr)}.wire{display:none}.down{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 0;font-size:16px;color:#c9c5bb}}
 #top{scroll-margin-top:300px}
-#project,#roadmap,#games,#community{scroll-margin-top:30px}
+#project,#roadmap,#games,#thanks,#community{scroll-margin-top:30px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .skin{background:#121011 url(/img/texture-hide.webp) 0 0/512px;font-synthesis:none}
 .skin h1,.skin h2,.skin h3,.skin h4{text-shadow:0 2px 0 #000,0 0 12px rgba(0,0,0,.7)}
@@ -108,7 +108,7 @@ details>p{padding-left:30px}
 @media (max-width:900px){
 .bar{gap:4px 8px!important}.bar>a:first-child{font-size:22px!important;gap:9px!important}
 :root{--bh:clamp(370px,46vh,440px)}
-#project,#roadmap,#games,#community{scroll-margin-top:62px}
+#project,#roadmap,#games,#thanks,#community{scroll-margin-top:62px}
 .ban>div[aria-hidden]:not(.trim){opacity:.72}
 .skin section{padding-top:38px!important;padding-bottom:46px!important}
 #mods section{padding-bottom:calc(40px + var(--s))!important}
