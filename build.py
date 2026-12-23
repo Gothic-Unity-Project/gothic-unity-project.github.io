@@ -5,6 +5,7 @@
     python3 build.py --serve    build and show it on http://localhost:8000
 """
 import base64
+import hashlib
 import html
 import json
 import re
@@ -26,6 +27,11 @@ PRIVACY = {"en": "/privacy/", "de": "/de/datenschutz/"}
 
 def esc(text):
     return html.escape(text, quote=True)
+
+
+def asset(url):
+    """Adds a fingerprint, so browsers never combine a new page with an old, cached stylesheet or script."""
+    return f"{url}?v={hashlib.sha256((ROOT / 'static' / url[1:]).read_bytes()).hexdigest()[:10]}"
 
 
 def path(lang):
@@ -59,7 +65,7 @@ def privacy_page(lang, texts):
 <title>{esc(texts["privacy_policy"])} | Gothic Unity</title>
 <meta name="theme-color" content="#121011">
 <link rel="icon" type="image/png" href="/img/logo.png">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="{asset("/css/site.css")}">
 </head>
 <body>
 <div class="skin legal-page">
@@ -69,7 +75,7 @@ def privacy_page(lang, texts):
 <main class="legal">
 {text}</main>
 </div>
-<script src="/js/mail.js"></script>
+<script src="{asset("/js/mail.js")}"></script>
 </body>
 </html>
 """
@@ -132,7 +138,7 @@ def head(lang, texts):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121011">
 <link rel="icon" type="image/png" href="/img/logo.png">
-<link rel="stylesheet" href="/css/site.css">"""
+<link rel="stylesheet" href="{asset("/css/site.css")}">"""
 
 
 def fill(template, lang, texts, blocks):
@@ -187,7 +193,7 @@ def build():
         page = OUT / path(lang).strip("/") / "index.html"
         page.parent.mkdir(exist_ok=True)
         page.write_text(f'<!doctype html>\n<html lang="{lang}">\n<head>\n{head(lang, texts[lang])}\n</head>\n<body>\n'
-                        f'{body}<script src="/js/site.js"></script>\n</body>\n</html>\n', "utf-8")
+                        f'{body}<script src="{asset("/js/site.js")}"></script>\n</body>\n</html>\n', "utf-8")
     for lang, url in PRIVACY.items():
         page = OUT / url.strip("/") / "index.html"
         page.parent.mkdir(parents=True, exist_ok=True)
