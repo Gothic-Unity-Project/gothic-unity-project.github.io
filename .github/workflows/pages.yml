@@ -18,6 +18,8 @@ jobs:
         with:
           python-version: '3.13'
       - run: python3 build.py
+        env:
+          OPERATOR_ADDRESS: ${{ secrets.OPERATOR_ADDRESS }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
