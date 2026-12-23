@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Builds the website into _site/: one page per language. Needs only Python 3.
+
+    python3 build.py            build
+    python3 build.py --serve    build and show it on http://localhost:8000
+"""
+import html
+import json
+import re
+import shutil
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "_site"
+CONFIG = json.loads((ROOT / "src/config.json").read_text("utf-8"))
+LANGS = CONFIG["languages"]  # code -> name, the first one is the start page
+DEFAULT = next(iter(LANGS))
+URL = CONFIG["url"].rstrip("/")
+
+
+def esc(text):
+    return html.escape(text, quote=True)
+
+
+def path(lang):
+    return "/" if lang == DEFAULT else f"/{lang}/"
+
+
+def languages(lang):
+    return "".join(
+        f'<a href="{path(l)}" lang="{l}" hreflang="{l}" aria-label="{name}"'
+        f'{" aria-current=\"page\"" if l == lang else ""}>{l.upper()}</a>'
+        for l, name in LANGS.items())
+
+
+def legal_links(texts):
+    links = [f'<a href="{esc(CONFIG[key])}">{esc(texts[key])}</a>'
+             for key in ("imprint", "privacy_policy") if CONFIG[key]]
+    return f'<p style="margin: 0">{"<br>".join(links)}</p>' if links else ""
+
+
+def release_buttons(chronicle):
+    return "".join(
+        f'<button type="button" data-release="{r["id"]}" aria-pressed="{"false" if n else "true"}">{r["id"]}</button>'
+        for n, r in enumerate(chronicle))
+
+
+def releases(chronicle, lang, texts):
+    """Phones first show three points of a release (class "rest" hides the others)."""
+    out = []
+    for n, release in enumerate(chronicle):
+        groups, rest = [], False
+        for g, group in enumerate(release["groups"]):
+            items = []
+            for i, entry in enumerate(group["entries"]):
+                hide = g > 0 or i > 2
+                rest |= hide
+                items.append(f'<li{" class=\"rest\"" if hide else ""}>{esc(entry[lang])}</li>')
+            groups.append(f'<div class="group{" rest" if g else ""}"><h4>{esc(group["title"][lang])}</h4>'
+                          f'<ul>{"".join(items)}</ul></div>')
+        more = (f'<button type="button" class="btn all" aria-expanded="false">'
+                f'<span>{esc(texts["show_more"])}</span><span>{esc(texts["show_less"])}</span></button>') if rest else ""
+        out.append(f'<div class="page" data-fold="" data-release="{release["id"]}"{" hidden" if n else ""}>\n'
+                   f'<h3>{esc(release["title"][lang])}</h3>\n<p class="date">{esc(release["date"][lang])}</p>\n'
+                   f'<div class="groups">{"".join(groups)}</div>\n{more}\n</div>')
+    return "\n".join(out)
+
+
+def head(lang, texts):
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{URL}{path(l)}">' for l in LANGS)
+    # The start page sends visitors to their language, unless they picked one before.
+    redirect = "" if lang != DEFAULT else """<script>
+(() => {
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch { /* storage is blocked */ }
+  const known = %s;
+  const wish = [saved, ...(navigator.languages || [])].filter(Boolean).map((l) => l.slice(0, 2).toLowerCase());
+  const lang = wish.find((l) => known.includes(l));
+  if (lang && lang !== '%s') location.replace('/' + lang + '/' + location.hash);
+})();
+</script>
+""" % (json.dumps(list(LANGS)), DEFAULT)
+    title, text = esc(texts["page_title"]), esc(texts[CONFIG["description_text"]])
+    return f"""<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+{redirect}<meta name="description" content="{text}">
+<link rel="canonical" href="{URL}{path(lang)}">
+{alternates}
+<link rel="alternate" hreflang="x-default" href="{URL}/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{text}">
+<meta property="og:url" content="{URL}{path(lang)}">
+<meta property="og:image" content="{URL}{CONFIG["share_image"]}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121011">
+<link rel="icon" type="image/png" href="/img/logo.png">
+<link rel="stylesheet" href="/css/site.css">"""
+
+
+def fill(template, lang, texts, blocks):
+    def value(match):
+        space, key = match[1], match[2]
+        if key.startswith("@"):
+            return space + blocks[key[1:]]
+        text = texts[key]
+        # ", what you want" follows a link directly, without a space
+        return ("" if text[0] in ",." else space) + esc(text)
+    return re.sub(r"( ?)\{\{(@?\w+)\}\}", value, template)
+
+
+class Balance(HTMLParser):
+    """Stops the build when a tag in the template is not closed or closed twice."""
+    VOID = {"img", "br", "link", "meta", "input"}
+
+    def __init__(self):
+        super().__init__()
+        self.open = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.VOID:
+            self.open.append((tag, self.getpos()[0]))
+
+    def handle_endtag(self, tag):
+        if not self.open or self.open[-1][0] != tag:
+            sys.exit(f"Page line {self.getpos()[0]}: </{tag}> does not fit, open is {self.open[-1:]}")
+        self.open.pop()
+
+
+def build():
+    template = (ROOT / "src/template.html").read_text("utf-8")
+    chronicle = json.loads((ROOT / "src/chronicle.json").read_text("utf-8"))
+    texts = {l: json.loads((ROOT / f"src/i18n/{l}.json").read_text("utf-8")) for l in LANGS}
+    for lang in LANGS:
+        missing, extra = texts[DEFAULT].keys() - texts[lang].keys(), texts[lang].keys() - texts[DEFAULT].keys()
+        empty = [k for k, v in texts[lang].items() if not v.strip()]
+        if missing or extra or empty:
+            sys.exit(f"src/i18n/{lang}.json: missing {sorted(missing)}, unknown {sorted(extra)}, empty {empty}")
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(ROOT / "static", OUT)
+    for lang in LANGS:
+        body = fill(template, lang, texts[lang], {
+            "languages": languages(lang), "legal_links": legal_links(texts[lang]),
+            "release_buttons": release_buttons(chronicle), "releases": releases(chronicle, lang, texts[lang])})
+        check = Balance()
+        check.feed(body)
+        if check.open:
+            sys.exit(f"Not closed: {check.open}")
+        page = OUT / path(lang).strip("/") / "index.html"
+        page.parent.mkdir(exist_ok=True)
+        page.write_text(f'<!doctype html>\n<html lang="{lang}">\n<head>\n{head(lang, texts[lang])}\n</head>\n<body>\n'
+                        f'{body}<script src="/js/site.js"></script>\n</body>\n</html>\n', "utf-8")
+    pages = "".join(f"<url><loc>{URL}{path(l)}</loc></url>" for l in LANGS)
+    (OUT / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{pages}</urlset>\n')
+    print(f"Built {len(LANGS)} pages in {OUT}")
+
+
+if __name__ == "__main__":
+    build()
+    if "--serve" in sys.argv:
+        from functools import partial
+        from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+        print("http://localhost:8000 (Ctrl+C stops)")
+        ThreadingHTTPServer(("127.0.0.1", 8000), partial(SimpleHTTPRequestHandler, directory=OUT)).serve_forever()

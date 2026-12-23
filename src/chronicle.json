@@ -1,0 +1,395 @@
+[
+  {
+    "id": "0.4.0",
+    "date": {
+      "en": "December 2026",
+      "de": "Dezember 2026",
+      "pl": "grudzień 2026",
+      "ru": "декабрь 2026"
+    },
+    "title": {
+      "en": "From the Colony to Irdorath",
+      "de": "Von der Kolonie bis nach Irdorath",
+      "pl": "Z Kolonii do Irdorath",
+      "ru": "Из Колонии в Ирдорат"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Newly forged",
+          "de": "Frisch geschmiedet",
+          "pl": "Świeżo wykute",
+          "ru": "Только что выковано"
+        },
+        "entries": [
+          {
+            "en": "Play Gothic 1 and Gothic 2 from the first step to the last.",
+            "de": "Spiel Gothic 1 und Gothic 2 vom ersten bis zum letzten Schritt.",
+            "pl": "Zagraj w Gothic 1 i Gothic 2 od pierwszego do ostatniego kroku.",
+            "ru": "Пройди Gothic 1 и Gothic 2 от первого шага до последнего."
+          },
+          {
+            "en": "Monsters bite back, people knock you out, and you get experience for winning.",
+            "de": "Monster beißen zurück, Leute schlagen dich k.o., und für Siege gibt es Erfahrung.",
+            "pl": "Potwory gryzą, ludzie potrafią cię ogłuszyć, a za zwycięstwa dostajesz doświadczenie.",
+            "ru": "Монстры дают сдачи, люди могут тебя вырубить, а за победы дают опыт."
+          },
+          {
+            "en": "Cast runes and scrolls from either hand. Even transformations work.",
+            "de": "Wirk Runen und Spruchrollen aus jeder Hand. Sogar Verwandlungen klappen.",
+            "pl": "Używaj run i zwojów dowolną ręką. Działają nawet przemiany.",
+            "ru": "Используй руны и свитки любой рукой. Работают даже превращения."
+          },
+          {
+            "en": "Trade at the counter: lay down your goods and take what you bought.",
+            "de": "Handel an der Theke: Leg deine Waren hin und nimm, was du gekauft hast.",
+            "pl": "Handluj przy ladzie: połóż swój towar i zabierz zakupy.",
+            "ru": "Торгуй у прилавка: выложи свой товар и забери покупки."
+          },
+          {
+            "en": "Earn the favour of Innos, Adanos or Beliar: achievements are here!",
+            "de": "Verdien dir die Gunst von Innos, Adanos oder Beliar: Errungenschaften sind da!",
+            "pl": "Zdobądź przychylność Innosa, Adanosa lub Beliara: są już osiągnięcia!",
+            "ru": "Заслужи милость Инноса, Аданоса или Белиара: появились достижения!"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Sharpened",
+          "de": "Geschärft",
+          "pl": "Naostrzone",
+          "ru": "Заточено"
+        },
+        "entries": [
+          {
+            "en": "The world is drawn far faster.",
+            "de": "Die Welt wird viel schneller gezeichnet.",
+            "pl": "Świat rysuje się znacznie szybciej.",
+            "ru": "Мир отрисовывается намного быстрее."
+          },
+          {
+            "en": "Caves and houses are lit by their torches, and torches and spells cast shadows.",
+            "de": "Höhlen und Häuser leuchten im Schein ihrer Fackeln, und Fackeln und Zauber werfen Schatten.",
+            "pl": "Jaskinie i domy oświetlają pochodnie, a pochodnie i zaklęcia rzucają cienie.",
+            "ru": "Пещеры и дома освещены факелами, а факелы и заклинания отбрасывают тени."
+          },
+          {
+            "en": "Caves, mines and temples echo now.",
+            "de": "Höhlen, Minen und Tempel hallen jetzt wider.",
+            "pl": "W jaskiniach, kopalniach i świątyniach słychać teraz echo.",
+            "ru": "В пещерах, шахтах и храмах теперь есть эхо."
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Meatbugs squashed",
+          "de": "Fleischwanzen zertreten",
+          "pl": "Rozdeptane chrząszcze",
+          "ru": "Раздавленные жуки"
+        },
+        "entries": [
+          {
+            "en": "Sneak up behind someone? They'll hear you now.",
+            "de": "Du schleichst dich von hinten an? Jetzt hört man dich.",
+            "pl": "Skradasz się komuś za plecami? Teraz cię usłyszy.",
+            "ru": "Подкрадываешься сзади? Теперь тебя услышат."
+          },
+          {
+            "en": "Run from a fight and the battle music lets you go.",
+            "de": "Lauf vor einem Kampf weg, und die Kampfmusik lässt dich ziehen.",
+            "pl": "Uciekniesz z walki, a bojowa muzyka da ci spokój.",
+            "ru": "Сбежишь из боя, и боевая музыка отстанет."
+          },
+          {
+            "en": "The smithy is no longer deafening.",
+            "de": "Die Schmiede ist nicht mehr ohrenbetäubend laut.",
+            "pl": "Kuźnia już nie ogłusza.",
+            "ru": "Кузница больше не оглушает."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "0.3.0",
+    "date": {
+      "en": "June 2026",
+      "de": "Juni 2026",
+      "pl": "czerwiec 2026",
+      "ru": "июнь 2026"
+    },
+    "title": {
+      "en": "Into Deep Water",
+      "de": "Ab ins tiefe Wasser",
+      "pl": "Na głęboką wodę",
+      "ru": "На глубину"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Newly forged",
+          "de": "Frisch geschmiedet",
+          "pl": "Świeżo wykute",
+          "ru": "Только что выковано"
+        },
+        "entries": [
+          {
+            "en": "Swim and dive: press both grips to go under, then pull yourself through the water with your hands.",
+            "de": "Schwimm und tauch: Drück beide Grifftasten zum Abtauchen und zieh dich mit den Händen durchs Wasser.",
+            "pl": "Pływaj i nurkuj: ściśnij oba uchwyty, by się zanurzyć, i odpychaj wodę rękami.",
+            "ru": "Плавай и ныряй: сожми обе боковые кнопки, чтобы уйти под воду, и греби руками."
+          },
+          {
+            "en": "Your first sword fights with Gothic's left-right combo.",
+            "de": "Deine ersten Schwertkämpfe mit Gothics Links-rechts-Kombo.",
+            "pl": "Pierwsze walki na miecze z gothicową kombinacją lewo-prawo.",
+            "ru": "Первые бои на мечах с фирменной связкой Gothic влево-вправо."
+          },
+          {
+            "en": "Pick locks of chests and doors.",
+            "de": "Knack die Schlösser von Truhen und Türen.",
+            "pl": "Otwieraj wytrychem skrzynie i drzwi.",
+            "ru": "Вскрывай замки сундуков и дверей."
+          },
+          {
+            "en": "Your backpack works like in Gothic: pick a category and flip through its pages.",
+            "de": "Dein Rucksack funktioniert wie in Gothic: Wähl eine Kategorie und blätter durch die Seiten.",
+            "pl": "Plecak działa jak w Gothicu: wybierz kategorię i przerzucaj strony.",
+            "ru": "Рюкзак работает как в Gothic: выбери категорию и листай страницы."
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Sharpened",
+          "de": "Geschärft",
+          "pl": "Naostrzone",
+          "ru": "Заточено"
+        },
+        "entries": [
+          {
+            "en": "Worlds load in about ten seconds instead of minutes.",
+            "de": "Welten laden in etwa zehn Sekunden statt in Minuten.",
+            "pl": "Światy wczytują się w około dziesięć sekund zamiast kilku minut.",
+            "ru": "Миры загружаются примерно за десять секунд, а не за минуты."
+          },
+          {
+            "en": "A smoother picture in your headset.",
+            "de": "Ein flüssigeres Bild im Headset.",
+            "pl": "Płynniejszy obraz w goglach.",
+            "ru": "Более плавная картинка в шлеме."
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Meatbugs squashed",
+          "de": "Fleischwanzen zertreten",
+          "pl": "Rozdeptane chrząszcze",
+          "ru": "Раздавленные жуки"
+        },
+        "entries": [
+          {
+            "en": "The Barrier no longer vanishes at the edge of your sight.",
+            "de": "Die Barriere verschwindet nicht mehr am Rand deines Blickfelds.",
+            "pl": "Bariera nie znika już na skraju pola widzenia.",
+            "ru": "Барьер больше не исчезает на краю поля зрения."
+          },
+          {
+            "en": "The orc temple finally shows its walls.",
+            "de": "Der Orktempel zeigt endlich seine Mauern.",
+            "pl": "Świątynia orków wreszcie ma ściany.",
+            "ru": "У храма орков наконец-то видны стены."
+          },
+          {
+            "en": "Nobody spins on the spot forever when turning to face you.",
+            "de": "Niemand dreht sich mehr endlos im Kreis, wenn er sich zu dir umdreht.",
+            "pl": "Nikt już nie kręci się w kółko, gdy chce się do ciebie odwrócić.",
+            "ru": "Никто больше не крутится на месте, поворачиваясь к тебе."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "0.2.0",
+    "date": {
+      "en": "June 2025",
+      "de": "Juni 2025",
+      "pl": "czerwiec 2025",
+      "ru": "июнь 2025"
+    },
+    "title": {
+      "en": "Speak, Stranger!",
+      "de": "Sprich, Fremder!",
+      "pl": "Mów, nieznajomy!",
+      "ru": "Говори, чужак!"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Newly forged",
+          "de": "Frisch geschmiedet",
+          "pl": "Świeżo wykute",
+          "ru": "Только что выковано"
+        },
+        "entries": [
+          {
+            "en": "Say your answer out loud: hold both grips in a dialog.",
+            "de": "Sag deine Antwort laut: Halt im Dialog beide Grifftasten.",
+            "pl": "Odpowiadaj na głos: w dialogu przytrzymaj oba uchwyty.",
+            "ru": "Отвечай вслух: в диалоге удерживай обе боковые кнопки."
+          },
+          {
+            "en": "Touch the pulsing logo in the menu and learn the VR controls.",
+            "de": "Berühr das pulsierende Logo im Menü und lern die VR-Steuerung.",
+            "pl": "Dotknij pulsującego logo w menu i poznaj sterowanie VR.",
+            "ru": "Коснись пульсирующего логотипа в меню и изучи управление в VR."
+          },
+          {
+            "en": "The VR menus can speak other languages now. Polish is the first.",
+            "de": "Die VR-Menüs können jetzt andere Sprachen. Polnisch ist die erste.",
+            "pl": "Menu VR mówią teraz w innych językach. Polski jest pierwszy.",
+            "ru": "Меню VR теперь есть и на других языках. Первым стал польский."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "0.1.0",
+    "date": {
+      "en": "May 2025",
+      "de": "Mai 2025",
+      "pl": "maj 2025",
+      "ru": "май 2025"
+    },
+    "title": {
+      "en": "Take a Seat, Stranger",
+      "de": "Setz dich, Fremder",
+      "pl": "Siadaj, nieznajomy",
+      "ru": "Присаживайся, чужак"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Newly forged",
+          "de": "Frisch geschmiedet",
+          "pl": "Świeżo wykute",
+          "ru": "Только что выковано"
+        },
+        "entries": [
+          {
+            "en": "Talk to people and pick your answers. Subtitles float above their heads.",
+            "de": "Red mit den Leuten und wähl deine Antworten. Untertitel schweben über ihren Köpfen.",
+            "pl": "Rozmawiaj z ludźmi i wybieraj odpowiedzi. Napisy unoszą się nad ich głowami.",
+            "ru": "Говори с людьми и выбирай ответы. Субтитры парят у них над головами."
+          },
+          {
+            "en": "Sit down on a bench, and eat and drink what you find.",
+            "de": "Setz dich auf eine Bank und iss und trink, was du findest.",
+            "pl": "Usiądź na ławce, jedz i pij, co znajdziesz.",
+            "ru": "Присядь на скамью, ешь и пей всё, что найдёшь."
+          },
+          {
+            "en": "Beasts roam the world now.",
+            "de": "Jetzt streifen Monster durch die Welt.",
+            "pl": "Po świecie grasują teraz bestie.",
+            "ru": "По миру теперь бродят звери."
+          },
+          {
+            "en": "Your quest log keeps track of your tasks.",
+            "de": "Dein Tagebuch hält deine Aufträge fest.",
+            "pl": "Dziennik zapisuje twoje zadania.",
+            "ru": "Дневник хранит твои задания."
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Meatbugs squashed",
+          "de": "Fleischwanzen zertreten",
+          "pl": "Rozdeptane chrząszcze",
+          "ru": "Раздавленные жуки"
+        },
+        "entries": [
+          {
+            "en": "Heads stay on their shoulders when people wear armour.",
+            "de": "Köpfe bleiben auf den Schultern, wenn die Leute Rüstung tragen.",
+            "pl": "Głowy zostają na karkach, gdy ktoś nosi pancerz.",
+            "ru": "Головы остаются на плечах, когда люди носят доспехи."
+          },
+          {
+            "en": "Sitting and sleeping folk no longer hover in the air.",
+            "de": "Wer sitzt oder schläft, schwebt nicht mehr in der Luft.",
+            "pl": "Siedzący i śpiący nie unoszą się już w powietrzu.",
+            "ru": "Сидящие и спящие больше не парят в воздухе."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "0.0.1",
+    "date": {
+      "en": "September 2024",
+      "de": "September 2024",
+      "pl": "wrzesień 2024",
+      "ru": "сентябрь 2024"
+    },
+    "title": {
+      "en": "Thrown into the Colony",
+      "de": "Rein in die Kolonie",
+      "pl": "Wrzuceni do Kolonii",
+      "ru": "Брошенный в Колонию"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Newly forged",
+          "de": "Frisch geschmiedet",
+          "pl": "Świeżo wykute",
+          "ru": "Только что выковано"
+        },
+        "entries": [
+          {
+            "en": "Walk the colony in VR: walk, run, jump and crouch.",
+            "de": "Erkunde die Kolonie in VR: lauf, renn, spring und duck dich.",
+            "pl": "Przemierzaj Kolonię w VR: chodź, biegaj, skacz i kucaj.",
+            "ru": "Исследуй Колонию в VR: ходи, бегай, прыгай и приседай."
+          },
+          {
+            "en": "Grab items and open chests and doors with your own hands.",
+            "de": "Pack Gegenstände und öffne Truhen und Türen mit deinen eigenen Händen.",
+            "pl": "Chwytaj przedmioty, otwieraj skrzynie i drzwi własnymi rękami.",
+            "ru": "Бери предметы, открывай сундуки и двери своими руками."
+          },
+          {
+            "en": "The music follows you and changes from place to place.",
+            "de": "Die Musik folgt dir und wechselt von Ort zu Ort.",
+            "pl": "Muzyka podąża za tobą i zmienia się z miejsca na miejsce.",
+            "ru": "Музыка следует за тобой и меняется от места к месту."
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Still lurking in the dark",
+          "de": "Lauert noch im Dunkeln",
+          "pl": "Wciąż czai się w mroku",
+          "ru": "Ещё таится во тьме"
+        },
+        "entries": [
+          {
+            "en": "Here be dragons: the very first test release. Expect anything and nothing.",
+            "de": "Hier gibt's Drachen: die allererste Testversion. Rechne mit allem und nichts.",
+            "pl": "Tu mieszkają smoki: pierwsza wersja testowa. Spodziewaj się wszystkiego i niczego.",
+            "ru": "Здесь водятся драконы: самая первая тестовая версия. Жди чего угодно."
+          }
+        ]
+      }
+    ]
+  }
+]
