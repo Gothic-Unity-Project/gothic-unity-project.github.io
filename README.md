@@ -13,9 +13,21 @@ Every push to `main` builds and publishes it. Pull requests are only built, not 
 | The Chronicle | `src/chronicle.json`, all languages side by side |
 | The page itself, e.g. the mod list | `src/template.html`, `{{name}}` inserts the text with that name |
 | Look and behaviour | `static/css/site.css`, `static/js/site.js` |
-| Address, languages, links to imprint and privacy policy | `src/config.json` (an empty link is not shown) |
+| Web address, languages | `src/config.json` |
+| Imprint and privacy policy | `src/legal/`, in English and German |
 
 Every text must exist in every language, otherwise the build stops and names the missing ones.
+
+## Imprint and privacy policy
+
+Name, address and email are repository secrets, so they don't end up in the git history:
+Settings > Secrets and variables > Actions.
+
+- `OPERATOR_ADDRESS`: name, street, city and country, one per line
+- `OPERATOR_EMAIL`
+
+Both pages and their links in the footer only appear when both secrets are set. After changing them, run the
+workflow "Publish website" once by hand.
 
 ## Try it on your computer
 

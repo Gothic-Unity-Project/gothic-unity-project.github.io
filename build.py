@@ -6,6 +6,7 @@
 """
 import html
 import json
+import os
 import re
 import shutil
 import sys
@@ -18,6 +19,14 @@ CONFIG = json.loads((ROOT / "src/config.json").read_text("utf-8"))
 LANGS = CONFIG["languages"]  # code -> name, the first one is the start page
 DEFAULT = next(iter(LANGS))
 URL = CONFIG["url"].rstrip("/")
+
+# Name, address and email of the operator are repository secrets, so they stay out of the git history.
+# Without them, imprint and privacy policy are neither built nor linked.
+ADDRESS = [l.strip() for l in os.environ.get("OPERATOR_ADDRESS", "").splitlines() if l.strip()]
+EMAIL = os.environ.get("OPERATOR_EMAIL", "").strip()
+LEGAL = {"imprint": {"en": "/imprint/", "de": "/de/impressum/"},
+         "privacy_policy": {"en": "/privacy/", "de": "/de/datenschutz/"}}
+LEGAL_FILE = {"imprint": "imprint", "privacy_policy": "privacy"}
 
 
 def esc(text):
@@ -35,10 +44,43 @@ def languages(lang):
         for l, name in LANGS.items())
 
 
-def legal_links(texts):
-    links = [f'<a href="{esc(CONFIG[key])}">{esc(texts[key])}</a>'
-             for key in ("imprint", "privacy_policy") if CONFIG[key]]
-    return f'<p style="margin: 0">{"<br>".join(links)}</p>' if links else ""
+def legal_links(texts, lang):
+    """Imprint and privacy policy exist in English and German, other languages link to English."""
+    if not (ADDRESS and EMAIL):
+        return ""
+    legal = lang if lang in LEGAL["imprint"] else "en"
+    links = [f'<a href="{pages[legal]}" hreflang="{legal}">{esc(texts[key])}</a>' for key, pages in LEGAL.items()]
+    return f'<p style="margin: 0">{"<br>".join(links)}</p>'
+
+
+def legal_page(key, lang, texts):
+    text = (ROOT / f"src/legal/{LEGAL_FILE[key]}.{lang}.html").read_text("utf-8")
+    text = text.replace("{{@address}}", "<br>".join(map(esc, ADDRESS)))
+    text = text.replace("{{@email}}", f'<a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a>')
+    other = "".join(f'<a href="{url}" lang="{l}" hreflang="{l}" aria-label="{LANGS[l]}"'
+                    f'{" aria-current=\"page\"" if l == lang else ""}>{l.upper()}</a>' for l, url in LEGAL[key].items())
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{esc(texts[key])} | Gothic Unity</title>
+<meta name="theme-color" content="#121011">
+<link rel="icon" type="image/png" href="/img/logo.png">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div class="skin legal-page">
+<nav class="bar"><a class="home" href="{path(lang)}"><img src="/img/logo.png" alt="">Gothic Unity</a>
+<div class="menu" data-open="true"><div class="langs" role="group" aria-label="{esc(texts["language"])}">{other}</div></div>
+<span class="ledge" aria-hidden="true"></span></nav>
+<main class="legal">
+{text}</main>
+</div>
+</body>
+</html>
+"""
 
 
 def release_buttons(chronicle):
@@ -144,7 +186,7 @@ def build():
     shutil.copytree(ROOT / "static", OUT)
     for lang in LANGS:
         body = fill(template, lang, texts[lang], {
-            "languages": languages(lang), "legal_links": legal_links(texts[lang]),
+            "languages": languages(lang), "legal_links": legal_links(texts[lang], lang),
             "release_buttons": release_buttons(chronicle), "releases": releases(chronicle, lang, texts[lang])})
         check = Balance()
         check.feed(body)
@@ -154,6 +196,14 @@ def build():
         page.parent.mkdir(exist_ok=True)
         page.write_text(f'<!doctype html>\n<html lang="{lang}">\n<head>\n{head(lang, texts[lang])}\n</head>\n<body>\n'
                         f'{body}<script src="/js/site.js"></script>\n</body>\n</html>\n', "utf-8")
+    if ADDRESS and EMAIL:
+        for key, pages in LEGAL.items():
+            for lang, url in pages.items():
+                page = OUT / url.strip("/") / "index.html"
+                page.parent.mkdir(parents=True, exist_ok=True)
+                page.write_text(legal_page(key, lang, texts[lang]), "utf-8")
+    else:
+        print("No OPERATOR_ADDRESS and OPERATOR_EMAIL: building without imprint and privacy policy")
     pages = "".join(f"<url><loc>{URL}{path(l)}</loc></url>" for l in LANGS)
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{pages}</urlset>\n')

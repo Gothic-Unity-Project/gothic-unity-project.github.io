@@ -1,8 +1,11 @@
 {
   "url": "https://gothic-unity-project.github.io",
-  "languages": { "en": "English", "de": "Deutsch", "pl": "Polski", "ru": "Русский" },
+  "languages": {
+    "en": "English",
+    "de": "Deutsch",
+    "pl": "Polski",
+    "ru": "Русский"
+  },
   "description_text": "gothic_1_and_2_rebuilt_by",
-  "share_image": "/img/followimg.jpg",
-  "imprint": "",
-  "privacy_policy": ""
+  "share_image": "/img/followimg.jpg"
 }

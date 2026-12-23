@@ -153,3 +153,16 @@ details>p{padding-left:30px}
 .group h4{margin:0 0 8px;font-size:23px;color:#fff}
 .group ul{margin:0;padding-left:20px;font-size:18px;line-height:1.45}
 .group li{margin-bottom:8px}
+.no-photo{box-sizing:border-box;padding:12px;object-fit:contain}
+.legal{max-width:760px;margin:0 auto;padding:70px 5% 110px}
+.legal h1{margin:0 0 20px;font-size:44px;line-height:1.1;color:#dcbd8c}
+.legal h2{margin:38px 0 8px;font-size:27px;line-height:1.2;color:var(--accent)}
+.legal p{margin:0 0 14px;overflow-wrap:anywhere}
+@media (max-width:900px){.legal{padding:46px 5% 70px}.legal h1{font-size:33px;overflow-wrap:anywhere}.no-photo{padding:8px}}
+.legal-page{color:#e4ddcf;font:20px/1.5 Alegreya,Georgia,serif;overflow-x:clip;min-height:100vh}
+.legal-page .bar{display:flex;align-items:center;justify-content:space-between;padding:8px 5% 22px;background:#0c0b0c url(/img/texture-hide.webp) 0 0/512px}
+.legal-page .home{display:flex;align-items:center;gap:12px;min-height:48px;color:#fff;font:24px MedievalSharp,Georgia,serif;text-decoration:none}
+.legal-page .home img{height:44px}
+.legal-page .menu{display:block;width:auto;padding:0}
+.legal-page .menu .langs{margin:0}
+.legal-page .ledge{height:38px;bottom:-14px;background-size:927px 38px}
