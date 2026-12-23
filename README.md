@@ -14,7 +14,7 @@ Every push to `main` builds and publishes it. Pull requests are only built, not 
 | The page itself, e.g. the mod list | `src/template.html`, `{{name}}` inserts the text with that name |
 | Look and behaviour | `static/css/site.css`, `static/js/site.js` |
 | Web address, languages, contact email | `src/config.json` (write the email with "(at)", spam bots read this repository too) |
-| Privacy policy | `src/legal/`, in English and German |
+| Imprint and privacy policy | `src/legal/`, in English and German |
 
 Every text must exist in every language, otherwise the build stops and names the missing ones.
 

@@ -21,8 +21,10 @@ LANGS = CONFIG["languages"]  # code -> name, the first one is the start page
 DEFAULT = next(iter(LANGS))
 URL = CONFIG["url"].rstrip("/")
 
-# The privacy policy exists in English and German, other languages link to English.
-PRIVACY = {"en": "/privacy/", "de": "/de/datenschutz/"}
+# The legal pages exist in English and German, other languages link to English.
+LANGS_LEGAL = ("en", "de")
+LEGAL = {"imprint": {"en": "/imprint/", "de": "/de/impressum/"},
+         "privacy_policy": {"en": "/privacy/", "de": "/de/datenschutz/"}}
 
 
 def esc(text):
@@ -46,23 +48,25 @@ def languages(lang):
 
 
 def legal_links(texts, lang):
-    page = lang if lang in PRIVACY else "en"
-    return f'<p style="margin: 0"><a href="{PRIVACY[page]}" hreflang="{page}">{esc(texts["privacy_policy"])}</a></p>'
+    page = lang if lang in LANGS_LEGAL else "en"
+    links = "<br>".join(f'<a href="{urls[page]}" hreflang="{page}">{esc(texts[key])}</a>' for key, urls in LEGAL.items())
+    return f'<p style="margin: 0">{links}</p>'
 
 
-def privacy_page(lang, texts):
-    text = (ROOT / f"src/legal/privacy.{lang}.html").read_text("utf-8")
+def legal_page(key, lang, texts):
+    text = (ROOT / f"src/legal/{key}.{lang}.html").read_text("utf-8")
     # Spam bots read the page source, so the address is only in there scrambled. mail.js puts it back together.
     address = CONFIG["email"].replace(" (at) ", "@")
     text = text.replace("{{@email}}", base64.b64encode(address[::-1].encode()).decode())
+    text = text.replace("{{@email_text}}", esc(CONFIG["email"]))
     other = "".join(f'<a href="{url}" lang="{l}" hreflang="{l}" aria-label="{LANGS[l]}"'
-                    f'{" aria-current=\"page\"" if l == lang else ""}>{l.upper()}</a>' for l, url in PRIVACY.items())
+                    f'{" aria-current=\"page\"" if l == lang else ""}>{l.upper()}</a>' for l, url in LEGAL[key].items())
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(texts["privacy_policy"])} | Gothic Unity</title>
+<title>{esc(texts[key])} | Gothic Unity</title>
 <meta name="theme-color" content="#121011">
 <link rel="icon" type="image/png" href="/img/logo.png">
 <link rel="stylesheet" href="{asset("/css/site.css")}">
@@ -194,10 +198,11 @@ def build():
         page.parent.mkdir(exist_ok=True)
         page.write_text(f'<!doctype html>\n<html lang="{lang}">\n<head>\n{head(lang, texts[lang])}\n</head>\n<body>\n'
                         f'{body}<script src="{asset("/js/site.js")}"></script>\n</body>\n</html>\n', "utf-8")
-    for lang, url in PRIVACY.items():
-        page = OUT / url.strip("/") / "index.html"
-        page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(privacy_page(lang, texts[lang]), "utf-8")
+    for key, urls in LEGAL.items():
+        for lang, url in urls.items():
+            page = OUT / url.strip("/") / "index.html"
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text(legal_page(key, lang, texts[lang]), "utf-8")
     pages = "".join(f"<url><loc>{URL}{path(l)}</loc></url>" for l in LANGS)
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{pages}</urlset>\n')
