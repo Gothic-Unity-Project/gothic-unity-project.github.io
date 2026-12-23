@@ -32,8 +32,13 @@ def esc(text):
 
 
 def asset(url):
-    """Adds a fingerprint, so browsers never combine a new page with an old, cached stylesheet or script."""
+    """Adds a fingerprint, so browsers never combine a new page with an old, cached file."""
     return f"{url}?v={hashlib.sha256((ROOT / 'static' / url[1:]).read_bytes()).hexdigest()[:10]}"
+
+
+def stamp_media(page):
+    """Fingerprints every picture and video in the page: a replaced clip keeps its name, but not its address."""
+    return re.sub(r'(?<=")/(?:img|video)/[^"?]+(?=")', lambda m: asset(m[0]), page)
 
 
 def path(lang):
@@ -190,6 +195,7 @@ def build():
         body = fill(template, lang, texts[lang], {
             "languages": languages(lang), "legal_links": legal_links(texts[lang], lang),
             "release_buttons": release_buttons(chronicle), "releases": releases(chronicle, lang, texts[lang])})
+        body = stamp_media(body)
         check = Balance()
         check.feed(body)
         if check.open:
