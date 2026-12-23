@@ -8,7 +8,6 @@ import base64
 import hashlib
 import html
 import json
-import os
 import re
 import shutil
 import sys
@@ -22,16 +21,10 @@ LANGS = CONFIG["languages"]  # code -> name, the first one is the start page
 DEFAULT = next(iter(LANGS))
 URL = CONFIG["url"].rstrip("/")
 
-# Name and postal address for the imprint, one part per line. This repository is public, so they are a repository secret.
-ADDRESS = [line.strip() for line in os.environ.get("OPERATOR_ADDRESS", "").splitlines() if line.strip()]
-
 # The legal pages exist in English and German, other languages link to English.
 LANGS_LEGAL = ("en", "de")
 LEGAL = {"imprint": {"en": "/imprint/", "de": "/de/impressum/"},
          "privacy_policy": {"en": "/privacy/", "de": "/de/datenschutz/"}}
-OPERATOR = {"en": "You find our name and address in the", "de": "Name und Anschrift stehen im"}
-if not ADDRESS:
-    del LEGAL["imprint"]  # an imprint without a name and address is worse than none
 
 
 def esc(text):
@@ -66,11 +59,6 @@ def legal_page(key, lang, texts):
     address = CONFIG["email"].replace(" (at) ", "@")
     text = text.replace("{{@email}}", base64.b64encode(address[::-1].encode()).decode())
     text = text.replace("{{@email_text}}", esc(CONFIG["email"]))
-    text = text.replace("{{@address}}", "<br>".join(map(esc, ADDRESS)))
-    operator = f'{OPERATOR[lang]} <a href="{LEGAL["imprint"][lang]}">{esc(texts["imprint"])}</a>.<br>' if ADDRESS else ""
-    text = text.replace("{{@operator}}", operator)
-    # The imprint shows a private address, so search engines should not list it.
-    robots = '<meta name="robots" content="noindex">\n' if key == "imprint" else ""
     other = "".join(f'<a href="{url}" lang="{l}" hreflang="{l}" aria-label="{LANGS[l]}"'
                     f'{" aria-current=\"page\"" if l == lang else ""}>{l.upper()}</a>' for l, url in LEGAL[key].items())
     return f"""<!doctype html>
@@ -78,7 +66,7 @@ def legal_page(key, lang, texts):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{robots}<title>{esc(texts[key])} | Gothic Unity</title>
+<title>{esc(texts[key])} | Gothic Unity</title>
 <meta name="theme-color" content="#121011">
 <link rel="icon" type="image/png" href="/img/logo.png">
 <link rel="stylesheet" href="{asset("/css/site.css")}">
@@ -215,8 +203,6 @@ def build():
             page = OUT / url.strip("/") / "index.html"
             page.parent.mkdir(parents=True, exist_ok=True)
             page.write_text(legal_page(key, lang, texts[lang]), "utf-8")
-    if not ADDRESS:
-        print("::warning::OPERATOR_ADDRESS is not set, so the website is built without an imprint")
     pages = "".join(f"<url><loc>{URL}{path(l)}</loc></url>" for l in LANGS)
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{pages}</urlset>\n')

@@ -18,12 +18,6 @@ Every push to `main` builds and publishes it. Pull requests are only built, not 
 
 Every text must exist in every language, otherwise the build stops and names the missing ones.
 
-## Imprint
-
-The name and postal address are the repository secret `OPERATOR_ADDRESS`, one part per line, so they don't end up in
-the public git history: Settings > Secrets and variables > Actions. Without the secret, the website is built without
-an imprint. After changing it, run the workflow "Publish website" by hand.
-
 ## Try it on your computer
 
 You only need Python 3.12 or newer:
