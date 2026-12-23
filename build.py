@@ -161,7 +161,7 @@ def fill(template, lang, texts, blocks):
             return space + blocks[key[1:]]
         text = texts[key]
         # ", what you want" follows a link directly, without a space
-        return ("" if text[0] in ",." else space) + esc(text)
+        return ("" if text[:1] in (",", ".") else space) + esc(text)
     return re.sub(r"( ?)\{\{(@?\w+)\}\}", value, template)
 
 
@@ -183,14 +183,17 @@ class Balance(HTMLParser):
         self.open.pop()
 
 
-def build():
+def build(preview=False):
+    """The preview only warns about empty texts, so it keeps working while somebody writes them."""
     template = (ROOT / "src/template.html").read_text("utf-8")
     chronicle = json.loads((ROOT / "src/chronicle.json").read_text("utf-8"))
     texts = {l: json.loads((ROOT / f"src/i18n/{l}.json").read_text("utf-8")) for l in LANGS}
     for lang in LANGS:
         missing, extra = texts[DEFAULT].keys() - texts[lang].keys(), texts[lang].keys() - texts[DEFAULT].keys()
         empty = [k for k, v in texts[lang].items() if not v.strip()]
-        if missing or extra or empty:
+        if preview and empty:
+            print(f"Warning: src/i18n/{lang}.json has empty texts, the website cannot be published like this: {empty}")
+        if missing or extra or empty and not preview:
             sys.exit(f"src/i18n/{lang}.json: missing {sorted(missing)}, unknown {sorted(extra)}, empty {empty}")
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -280,7 +283,7 @@ setInterval(async () => {
             if now != seen:
                 seen = now
                 # A new process also picks up changes in build.py and config.json, and a mistake does not stop the server.
-                if subprocess.run([sys.executable, ROOT / "build.py"]).returncode == 0:
+                if subprocess.run([sys.executable, ROOT / "build.py", "--preview"]).returncode == 0:
                     version = str(time.time_ns())
     except KeyboardInterrupt:
         pass
@@ -288,6 +291,6 @@ setInterval(async () => {
 
 if __name__ == "__main__":
     before = stamps()
-    build()
+    build(preview="--serve" in sys.argv or "--preview" in sys.argv)
     if "--serve" in sys.argv:
         serve(before)
