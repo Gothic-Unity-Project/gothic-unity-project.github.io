@@ -4,6 +4,7 @@
     python3 build.py            build
     python3 build.py --serve    build and show it on http://localhost:8000
 """
+import base64
 import html
 import json
 import re
@@ -45,6 +46,9 @@ def legal_links(texts, lang):
 
 def privacy_page(lang, texts):
     text = (ROOT / f"src/legal/privacy.{lang}.html").read_text("utf-8")
+    # Spam bots read the page source, so the address is only in there scrambled. mail.js puts it back together.
+    address = CONFIG["email"].replace(" (at) ", "@")
+    text = text.replace("{{@email}}", base64.b64encode(address[::-1].encode()).decode())
     other = "".join(f'<a href="{url}" lang="{l}" hreflang="{l}" aria-label="{LANGS[l]}"'
                     f'{" aria-current=\"page\"" if l == lang else ""}>{l.upper()}</a>' for l, url in PRIVACY.items())
     return f"""<!doctype html>
@@ -65,6 +69,7 @@ def privacy_page(lang, texts):
 <main class="legal">
 {text}</main>
 </div>
+<script src="/js/mail.js"></script>
 </body>
 </html>
 """
