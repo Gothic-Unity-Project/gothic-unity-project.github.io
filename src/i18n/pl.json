@@ -206,14 +206,11 @@
   "our_guide_to_rebuilding_the_classics": "Nasz przewodnik po odtwarzaniu klasyki",
   "gothic_3_in_the_engine_of": "Gothic 3 na silniku Gothic 2",
   "disclaimer": "Nota prawna",
-  "gothic_unity_is_not_affiliated_with": "Gothic Unity nie jest powiązane z THQ Nordic, Alkimia Interactive ani Piranha Bytes, nie jest też przez te firmy wspierane ani sponsorowane. Gothic jest zastrzeżonym znakiem towarowym THQ Nordic GmbH.",
-  "gothic_unity_was_made_with_unity": "Gothic Unity powstało przy użyciu Unity®. Ta strona i Gothic Unity nie są sponsorowane przez Unity Technologies ani podmioty powiązane i nie są z nimi związane. Unity jest znakiem towarowym lub zastrzeżonym znakiem towarowym Unity Technologies lub podmiotów powiązanych w USA i innych krajach.",
-  "gothic_gothic_ii_and_night_of": "Gothic, Gothic II i Noc Kruka zostały stworzone przez Piranha Bytes. Nazwy i zawartość oryginalnych gier należą do ich właścicieli. To nieoficjalny projekt społeczności, a nie oficjalne wydanie Gothica.",
-  "no_original_game_archives_scripts_dialogue": "Projekt nie zawiera archiwów, skryptów, dialogów, dźwięków, filmów, poziomów, modeli, tekstur ani zapisów z oryginalnych gier. Potrzebna jest własna, zakupiona instalacja Gothic lub Gothic II: Noc Kruka. Dołączone do Gothic Unity modele dłoni, czcionki i dane dźwięku przestrzennego na otwartych licencjach są wymienione osobno w",
+  "legal_notice": "Gothic Unity to nieoficjalny, niekomercyjny projekt fanowski. Nie jest sponsorowany przez THQ Nordic, Alkimia Interactive, Piranha Bytes, Unity Technologies ani podmioty powiązane z Unity Technologies i nie jest z nimi związany. Gothic® jest zastrzeżonym znakiem towarowym THQ Nordic GmbH. Unity® jest znakiem towarowym lub zastrzeżonym znakiem towarowym Unity Technologies lub podmiotów powiązanych w USA i innych krajach. Wszystkie inne znaki towarowe, logo i prawa autorskie należą do ich właścicieli. Projekt nie zawiera oryginalnych plików gier.",
+  "openly_licensed_parts": "Części Gothic Unity na otwartych licencjach są wymienione w",
   "dependency_notices": "informacjach o licencjach",
   "pause_videos": "Zatrzymaj filmy",
   "play_videos": "Odtwórz filmy",
   "language": "Język",
-  "imprint": "Dane wydawcy",
   "privacy_policy": "Polityka prywatności"
 }

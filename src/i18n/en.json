@@ -206,14 +206,11 @@
   "our_guide_to_rebuilding_the_classics": "Our guide to rebuilding the classics",
   "gothic_3_in_the_engine_of": "Gothic 3 in the engine of Gothic 2",
   "disclaimer": "Disclaimer",
-  "gothic_unity_is_not_affiliated_with": "Gothic Unity is not affiliated with, endorsed by or sponsored by THQ Nordic, Alkimia Interactive or Piranha Bytes. Gothic is a registered trademark of THQ Nordic GmbH.",
-  "gothic_unity_was_made_with_unity": "Gothic Unity was made with Unity®. This website and Gothic Unity are not sponsored by or affiliated with Unity Technologies or its affiliates. Unity is a trademark or registered trademark of Unity Technologies or its affiliates in the U.S. and elsewhere.",
-  "gothic_gothic_ii_and_night_of": "Gothic, Gothic II and Night of the Raven were created by Piranha Bytes. The original games' names and content belong to their respective owners. This is an unofficial community project, not an official Gothic release.",
-  "no_original_game_archives_scripts_dialogue": "No original game archives, scripts, dialogue, audio, video, levels, models, textures or saved games are included. Players must supply their own purchased installation of Gothic or Gothic II: Night of the Raven. The openly licensed hand resources, fonts and audio spatialization data included with Gothic Unity are listed separately in the",
+  "legal_notice": "Gothic Unity is an unofficial, non-commercial fan project. It is not sponsored by or affiliated with THQ Nordic, Alkimia Interactive, Piranha Bytes, or Unity Technologies or its affiliates. Gothic® is a registered trademark of THQ Nordic GmbH. Unity® is a trademark or registered trademark of Unity Technologies or its affiliates in the U.S. and elsewhere. All other trademarks, logos and copyrights are the property of their respective owners. No original game files are included.",
+  "openly_licensed_parts": "The openly licensed parts of Gothic Unity are listed in the",
   "dependency_notices": "dependency notices",
   "pause_videos": "Pause videos",
   "play_videos": "Play videos",
   "language": "Language",
-  "imprint": "Imprint",
   "privacy_policy": "Privacy policy"
 }
