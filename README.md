@@ -10,7 +10,7 @@ Every push to `main` builds and publishes it. Pull requests are only built, not 
 | I want to change | File |
 |---|---|
 | A text or a translation | `src/i18n/<language>.json` (you can edit it right on GitHub) |
-| The Chronicle | `src/chronicle.json`, all languages side by side |
+| The Changelog | `src/chronicle.json`, all languages side by side |
 | The page itself, e.g. the mod list | `src/template.html`, `{{name}}` inserts the text with that name |
 | Look and behaviour | `static/css/site.css`, `static/js/site.js` |
 | Web address, languages, contact email | `src/config.json` (write the email with "(at)", spam bots read this repository too) |

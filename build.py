@@ -111,12 +111,12 @@ def releases(chronicle, lang, texts):
                 hide = g > 0 or i > 2
                 rest |= hide
                 items.append(f'<li{" class=\"rest\"" if hide else ""}>{esc(entry[lang])}</li>')
-            groups.append(f'<div class="group{" rest" if g else ""}"><h4>{esc(group["title"][lang])}</h4>'
+            groups.append(f'<div class="group{" rest" if g else ""}"><h5>{esc(group["title"][lang])}</h5>'
                           f'<ul>{"".join(items)}</ul></div>')
         more = (f'<button type="button" class="btn all" aria-expanded="false">'
                 f'<span>{esc(texts["show_more"])}</span><span>{esc(texts["show_less"])}</span></button>') if rest else ""
         out.append(f'<div class="page" data-fold="" data-release="{release["id"]}"{" hidden" if n else ""}>\n'
-                   f'<h3>{esc(release["title"][lang])}</h3>\n<p class="date">{esc(release["date"][lang])}</p>\n'
+                   f'<h4>{esc(release["title"][lang])}</h4>\n<p class="date">{esc(release["date"][lang])}</p>\n'
                    f'<div class="groups">{"".join(groups)}</div>\n{more}\n</div>')
     return "\n".join(out)
 

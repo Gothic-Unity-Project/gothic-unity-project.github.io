@@ -5,7 +5,6 @@
 <button type="button" class="burger" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>{{menu}}</button>
 <div id="menu" class="menu" data-open="false">
 <a href="#project">{{the_project}}</a>
-<a href="#chronicle">{{chronicle}}</a>
 <a href="#roadmap">{{progress}}</a>
 <a href="#mods">{{mods}}</a>
 <a href="#media">{{media}}</a>
@@ -65,7 +64,7 @@
 <div class="engine" style="max-width: 1200px; margin: 0 auto">
 <div>
 <h2 style="margin: 0 0 20px; font-size: 44px; line-height: 1.1; color: #dcbd8c">{{one_engine_both_games}}</h2>
-<p style="margin: 0 0 16px">{{gothic_unity_is_not_a_remake}}</p>
+<p style="margin: 0 0 16px">{{we_rebuild_gothics_engine_in_unity}}</p>
 </div>
 <div>
 <div class="flow">
@@ -156,7 +155,7 @@
 </div>
 </div>
 
-<div id="chronicle" style="position: relative; isolation: isolate; margin-top: calc(-1 * var(--s));">
+<div id="roadmap" style="position: relative; isolation: isolate; margin-top: calc(-1 * var(--s));">
 <header class="ban" style="position: sticky; top: 0; z-index: 0; height: var(--bh); box-sizing: border-box; clip-path: polygon(0 17%, 100% 0, 100% 83%, 0 100%); background: #17130e; display: flex; align-items: center; overflow: hidden">
 <img src="/img/bladder.jpg" alt="{{climbing_a_ladder_one_rung_at}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%; filter: brightness(1.25)">
 <video class="clip" loop playsinline preload="none" aria-hidden="true" data-l="/video/ladder-1600.mp4" data-s="/video/ladder-960.mp4" style="object-position: 70% 60%; filter: brightness(1.25)"></video>
@@ -170,26 +169,24 @@
 <div class="lip" aria-hidden="true" style="--d: var(--s)"><i></i></div>
 <div style="position: relative; z-index: 1; margin-top: calc(-1 * var(--s)); padding: var(--s) 0 var(--s); background: #121011 url(/img/texture-hide.webp) 0 0/512px; --d: var(--s); clip-path: polygon(0 var(--s), 100% 0, 100% 100%, 0 100%)">
 <section style="padding: 60px 5% 90px">
-<div style="max-width: 1160px; margin: 0 auto">
-<h2 style="margin: 0 0 12px; font-size: 44px; line-height: 1.1; color: #dcbd8c; text-align: center">{{chronicle}}</h2>
-<p style="margin: 0 auto 30px; max-width: 620px; text-align: center">{{what_changed_from_release_to_release}}</p>
+<div style="max-width: 1200px; margin: 0 auto">
+<h2 style="margin: 0 0 40px; font-size: 44px; line-height: 1.1; color: #dcbd8c; text-align: center">{{progress}}</h2>
+<h3 style="margin: 0 0 28px; font-size: 36px; line-height: 1.15; color: #dcbd8c">{{roadmap}}</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 28px 20px">
+<div class="step"><div><div class="gauge"><b style="width: 100%"></b></div><p style="margin: 18px 0 0; color: var(--accent); font-weight: 700">{{done}}</p></div><div><h4 style="margin: 2px 0 6px; font-size: 25px; line-height: 1.2; color: #fff">{{gothic_1_and_2_fully_playable}}</h4><p style="margin: 0">{{from_the_first_step_to_the}}</p></div></div>
+<div class="step"><div><div class="gauge"><b style="width: 50%"></b></div><p style="margin: 18px 0 0; color: var(--accent); font-weight: 700">{{in_progress_2}}</p></div><div><h4 style="margin: 2px 0 6px; font-size: 25px; line-height: 1.2; color: #fff">{{mod_support}}</h4><p style="margin: 0">{{community_mods_and_total_conversions_in}}</p></div></div>
+<div class="step"><div><div class="gauge"></div><p style="margin: 18px 0 0; color: #bdb9b0; font-weight: 700">{{planned}}</p></div><div><h4 style="margin: 2px 0 6px; font-size: 25px; line-height: 1.2; color: #fff">{{coop}}</h4><p style="margin: 0">{{play_together_with_friends_for_example}}</p></div></div>
+<div class="step"><div><div class="gauge"></div><p style="margin: 18px 0 0; color: #bdb9b0; font-weight: 700">{{planned}}</p></div><div><h4 style="margin: 2px 0 6px; font-size: 25px; line-height: 1.2; color: #fff">{{flat_mode}}</h4><p style="margin: 0">{{play_on_a_normal_screen_without}}</p></div></div>
+</div>
+<div id="changelog" class="rule" style="margin-top: 64px; padding-top: 52px">
+<h3 style="margin: 0 0 10px; font-size: 36px; line-height: 1.15; color: #dcbd8c">{{changelog}}</h3>
+<p style="margin: 0 0 24px; max-width: 760px">{{what_changed_from_release_to_release}}</p>
 <div class="slab load">
 <div class="slots">
 {{@release_buttons}}
 </div>
 {{@releases}}
 </div>
-</div>
-</section>
-
-<section id="roadmap" class="alt" style="padding: 76px 5% 84px">
-<div style="max-width: 1200px; margin: 0 auto">
-<h2 style="margin: 0 0 40px; font-size: 44px; line-height: 1.1; color: #dcbd8c; text-align: center">{{progress}}</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 28px 20px">
-<div class="step"><div><div class="gauge"><b style="width: 100%"></b></div><p style="margin: 18px 0 0; color: var(--accent); font-weight: 700">{{done}}</p></div><div><h3 style="margin: 2px 0 6px; font-size: 25px; line-height: 1.2; color: #fff">{{gothic_1_and_2_fully_playable}}</h3><p style="margin: 0">{{from_the_first_step_to_the}}</p></div></div>
-<div class="step"><div><div class="gauge"><b style="width: 50%"></b></div><p style="margin: 18px 0 0; color: var(--accent); font-weight: 700">{{in_progress_2}}</p></div><div><h3 style="margin: 2px 0 6px; font-size: 25px; line-height: 1.2; color: #fff">{{mod_support}}</h3><p style="margin: 0">{{community_mods_and_total_conversions_in}}</p></div></div>
-<div class="step"><div><div class="gauge"></div><p style="margin: 18px 0 0; color: #bdb9b0; font-weight: 700">{{planned}}</p></div><div><h3 style="margin: 2px 0 6px; font-size: 25px; line-height: 1.2; color: #fff">{{coop}}</h3><p style="margin: 0">{{play_together_with_friends_for_example}}</p></div></div>
-<div class="step"><div><div class="gauge"></div><p style="margin: 18px 0 0; color: #bdb9b0; font-weight: 700">{{planned}}</p></div><div><h3 style="margin: 2px 0 6px; font-size: 25px; line-height: 1.2; color: #fff">{{flat_mode}}</h3><p style="margin: 0">{{play_on_a_normal_screen_without}}</p></div></div>
 </div>
 </div>
 </section>

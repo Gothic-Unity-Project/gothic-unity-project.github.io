@@ -25,7 +25,7 @@ for (const b of document.querySelectorAll('.more, .all')) {
   });
 }
 
-// Chronicle: show one release at a time.
+// Changelog: show one release at a time.
 const slots = document.querySelectorAll('.slots button');
 for (const b of slots) {
   b.addEventListener('click', () => {
