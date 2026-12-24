@@ -94,16 +94,16 @@ def legal_page(key, lang, texts):
 """
 
 
-def release_buttons(chronicle):
+def release_buttons(changelog):
     return "".join(
         f'<button type="button" data-release="{r["id"]}" aria-pressed="{"false" if n else "true"}">{r["id"]}</button>'
-        for n, r in enumerate(chronicle))
+        for n, r in enumerate(changelog))
 
 
-def releases(chronicle, lang, texts):
+def releases(changelog, lang, texts):
     """Phones first show three points of a release (class "rest" hides the others)."""
     out = []
-    for n, release in enumerate(chronicle):
+    for n, release in enumerate(changelog):
         groups, rest = [], False
         for g, group in enumerate(release["groups"]):
             items = []
@@ -186,7 +186,7 @@ class Balance(HTMLParser):
 def build(preview=False):
     """The preview only warns about empty texts, so it keeps working while somebody writes them."""
     template = (ROOT / "src/template.html").read_text("utf-8")
-    chronicle = json.loads((ROOT / "src/chronicle.json").read_text("utf-8"))
+    changelog = json.loads((ROOT / "src/changelog.json").read_text("utf-8"))
     texts = {l: json.loads((ROOT / f"src/i18n/{l}.json").read_text("utf-8")) for l in LANGS}
     for lang in LANGS:
         missing, extra = texts[DEFAULT].keys() - texts[lang].keys(), texts[lang].keys() - texts[DEFAULT].keys()
@@ -201,7 +201,7 @@ def build(preview=False):
     for lang in LANGS:
         body = fill(template, lang, texts[lang], {
             "languages": languages(lang), "legal_links": legal_links(texts[lang], lang),
-            "release_buttons": release_buttons(chronicle), "releases": releases(chronicle, lang, texts[lang])})
+            "release_buttons": release_buttons(changelog), "releases": releases(changelog, lang, texts[lang])})
         body = stamp_media(body)
         check = Balance()
         check.feed(body)
