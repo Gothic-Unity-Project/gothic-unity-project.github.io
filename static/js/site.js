@@ -56,13 +56,15 @@ function clips() {
   }
 }
 
-// Menu: mark the section that is being read. Parts without a menu entry count to the one above them.
+// Menu: mark the section that is being read. Parts without a menu entry count to the one above them,
+// only from the team on nothing is marked.
 // The address stays as it is: it only changes when somebody follows a link.
 const places = [...menu.querySelectorAll(':scope > a[href^="#"]')]
   .map((link) => ({ link, part: document.querySelector(link.hash) }));
+places.push({ link: null, part: document.getElementById('team') });
 function mark() {
   const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-  const line = end ? Infinity : Math.min(innerHeight * .4, 360);
+  const line = end ? Infinity : Math.min(innerHeight * .25, 240);
   let now = null;
   let nearest = -Infinity;
   for (const { link, part } of places) {
@@ -70,6 +72,7 @@ function mark() {
     if (top <= line && top > nearest) { now = link; nearest = top; }
   }
   for (const { link } of places) {
+    if (!link) continue;
     if (link === now) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }

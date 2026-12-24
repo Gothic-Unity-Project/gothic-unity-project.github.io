@@ -58,8 +58,7 @@ def languages(lang):
 
 def legal_links(texts, lang):
     page = lang if lang in LANGS_LEGAL else "en"
-    links = "<br>".join(f'<a href="{urls[page]}" hreflang="{page}">{esc(texts[key])}</a>' for key, urls in LEGAL.items())
-    return f'<p style="margin: 0">{links}</p>'
+    return "<br>".join(f'<a href="{urls[page]}" hreflang="{page}">{esc(texts[key])}</a>' for key, urls in LEGAL.items())
 
 
 def legal_page(key, lang, texts):
