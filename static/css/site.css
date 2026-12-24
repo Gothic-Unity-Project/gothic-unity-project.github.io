@@ -107,8 +107,12 @@ details>p{padding-left:30px}
 }
 @media (max-width:900px){
 .bar{gap:4px 8px!important}.bar>a:first-child{font-size:22px!important;gap:9px!important}
-:root{--bh:clamp(370px,46vh,440px)}
+:root{--bh:clamp(410px,46vh,440px)}
 #project,#changelog,#games,#thanks,#community{scroll-margin-top:62px}
+/* Banners scroll normally here. Pinned like on big screens, the next part would slide over their text. */
+.hero,.ban{position:relative!important;top:auto!important}
+.hero{min-height:0!important}
+.intro img{width:140px!important}
 .ban>div[aria-hidden]:not(.trim){opacity:.72}
 .skin section{padding-top:38px!important;padding-bottom:46px!important}
 #mods section{padding-bottom:calc(40px + var(--s))!important}
@@ -146,6 +150,8 @@ details>p{padding-left:30px}
 .mate{gap:15px!important}.mate .iron,.mate .iron img{width:60px!important;height:60px!important}
 .mate h3{font-size:21px!important}.mate p{margin:2px 0 0!important;font-size:16px!important;line-height:1.3!important}
 }
+@media (max-width:400px){.ban h2{font-size:34px!important}.ban p{font-size:17px!important}}
+@media (max-width:360px){.mods:not(.kinds) tr[data-fold]>td:nth-child(3){max-width:100px;white-space:normal;text-align:right;line-height:1.25}}
 .skin h1,.skin h2,.skin h3,.skin h4,.skin h5,.title{font-family:MedievalSharp,Underdog,Georgia,serif;font-weight:400}
 [hidden]{display:none!important}
 .setup{list-style:none;counter-reset:s;max-width:700px;margin:52px auto 0;padding:0;display:grid;gap:22px}
