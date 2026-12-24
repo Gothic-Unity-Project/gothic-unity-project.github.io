@@ -44,7 +44,7 @@ summary{cursor:pointer}
 .alt::before,.rule::before,.alt::after{content:"";position:absolute;left:0;right:0;top:-9px;height:18px;pointer-events:none;background:url(/img/texture-knot.webp) 50% 50%/110px 18px no-repeat,url(/img/texture-rod.webp) 0 50%/128px 18px repeat-x}
 .alt::after{top:auto;bottom:-9px;z-index:1}
 .alt:last-child::after{display:none}
-.alt:last-child:not(#community){padding-bottom:calc(84px + var(--s))!important;margin-bottom:calc(-1*var(--s))}
+.alt:last-child{padding-bottom:calc(84px + var(--s))!important;margin-bottom:calc(-1*var(--s))}
 .rule{position:relative}
 .slab{position:relative;isolation:isolate;padding:72px 76px 66px}
 .slab::before{content:"";position:absolute;inset:0;z-index:-1;box-sizing:border-box;padding:12px;background:url(/img/texture-hide.webp) 0 0/512px content-box;box-shadow:none;border:1px solid transparent;border-image:url(/img/texture-slab.webp) 176/88px round}
@@ -115,9 +115,8 @@ details>p{padding-left:30px}
 .intro img{width:140px!important}
 .ban>div[aria-hidden]:not(.trim){opacity:.72}
 .skin section{padding-top:38px!important;padding-bottom:46px!important}
-#mods section{padding-bottom:calc(40px + var(--s))!important}
 .skin section.alt{padding-top:50px!important}
-.skin section.alt:last-child:not(#community){padding-bottom:calc(46px + var(--s))!important}
+.skin section.alt:last-child{padding-bottom:calc(46px + var(--s))!important}
 .skin section h2{font-size:36px!important}
 .ban h2{font-size:39px!important;margin-bottom:10px!important}
 .ban p{font-size:19px!important;padding-right:34px}
